@@ -1,0 +1,38 @@
+.data
+prompt: .asciiz "Introduza um numero\n"
+char:   .asciiz "-"
+
+.text
+.globl main
+
+main:
+	#Imprmir prompt
+	li $v0, 4
+	la $a0, prompt
+	syscall
+	
+	#ler inteiro a
+	li $v0, 5
+	syscall
+	move $t0, $v0
+	
+	li $t1, 0
+	
+loop:
+	#comparar i<a
+	bge $t1, $t0, end_loop
+	
+	li $v0, 4
+	la $a0, char
+	syscall
+	
+	#i = i+1
+	
+	addi $t1, $t1, 1
+	
+	j loop
+	
+end_loop:
+
+	li $v0, 10
+	syscall
